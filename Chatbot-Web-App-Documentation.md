@@ -1,40 +1,38 @@
-# Chatbot Web App Documentation
-
-## Overview
+## 🔹 Overview
 This project is a **Streamlit-based AI chatbot** that uses **Llama 3 (8B-8192)** via **LangChain** and **Groq API**. The chatbot takes user input, processes it using an AI model, and returns a response.
 
-## Installation
+## 🔹 Installation
 
-### Prerequisites
+### 🔹 Prerequisites
 Ensure you have the following installed:
 - **Python 3.8+**
 - **pip** (Python package manager)
 - **Virtual Environment (Optional but recommended)**
 
-### Clone the Repository
+### 🔹 Clone the Repository
 ```bash
 git clone https://github.com/DrAlzahraniProjects/csusb_spring2025_cse6550_team3.git
 cd csusb_spring2025_cse6550_team3
 ```
 
-# Install Dependencies
+# 🔹 Install Dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-# Set Up API Key
+# 🔹 Set Up API Key
 ### Before running the application ,Set up your **Groq API Key**:
 ```bash
 export GROQ_API_KEY="your_api_key_here"  # Linux/Mac
 set GROQ_API_KEY="your_api_key_here"  # Windows (cmd)
 $env:GROQ_API_KEY="your_api_key_here"  # Windows (PowerShell)
 ```
-# Running the Chatbot
+# 🔹 Running the Chatbot
 ### To launch the Streamlit app:
 ```bash
 streamlit run app.py
 ```
-# Code Structure
+# 🔹 Code Structure
 ## app.py
 
 The main script contains:
@@ -54,7 +52,7 @@ from langchain.chat_models import init_chat_model
 from langchain.schema import SystemMessage, HumanMessage, AIMessage
 import os
 ```
-*  Imports necessary modules
+* Imports necessary modules
 ```bash
 api_key = os.getenv("GROQ_API_KEY")
 if not api_key:
@@ -81,7 +79,7 @@ if st.button("Send"):
 ```
 * Captures user input, generates a response, and displays it
 
-# Running in Jupyter Notebook
+# 🔹 Running in Jupyter Notebook
 
 To use this code in Jupyter Notebook, follow these steps:
 
@@ -99,26 +97,26 @@ import os
 from langchain.chat_models import init_chat_model
 from langchain.schema import SystemMessage, HumanMessage, AIMessage
 
-# Set API Key
+# 🔹 Set API Key
 os.environ["GROQ_API_KEY"] = "your_api_key_here"
 
-# Initialize Chatbot
+# 🔹 Initialize Chatbot
 chat = init_chat_model("llama3-8b-8192", model_provider="groq")
 messages = [SystemMessage(content="You are a helpful AI assistant.")]
 
-# User Input
+# 🔹 User Input
 user_input = "Hello, AI!"
 messages.append(HumanMessage(content=user_input))
 
-# Get Response
+# 🔹 Get Response
 response = chat.invoke(messages)
 ai_message = AIMessage(content=response.content)
 messages.append(ai_message)
 
-# Display Response
+# 🔹 Display Response
 print(f"Chatbot Response: {response.content}")
 ```
-## Troubleshooting
+## 🔹 Troubleshooting
 
 * API Key Error → Ensure GROQ_API_KEY is correctly set
 * ModuleNotFoundError → Run pip install -r requirements.txt
