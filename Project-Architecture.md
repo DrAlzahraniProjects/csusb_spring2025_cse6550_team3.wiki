@@ -16,7 +16,7 @@ The AI Chatbot follows a modular architecture:
 1. **Security Layer**: DoS protection, vulnerability scanning  
 1. **Deployment**: Dockerized container hosted on CSUSB server  
 
-## 🔹 Architecture Diagram
+
 
 
 ## 🔹 Workflow
