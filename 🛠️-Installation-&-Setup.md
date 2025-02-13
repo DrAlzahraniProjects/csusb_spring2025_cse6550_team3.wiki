@@ -1,5 +1,3 @@
-# 🛠️ Installation & Setup
-
 ## 🔹 Prerequisites
 Before starting, ensure you have:
 - Python 3.9+
