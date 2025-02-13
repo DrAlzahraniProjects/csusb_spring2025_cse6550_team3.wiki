@@ -1,4 +1,3 @@
-# **Project Architecture**
 This page should include:
 - High-level **system architecture diagram** (can be made using draw.io, Excalidraw, or any diagram tool).
 - Explanation of major components (**FAISS**, **LangChain**, **Llama 3**, **Streamlit UI**, **Dockerized backend**).
