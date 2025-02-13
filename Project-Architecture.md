@@ -5,7 +5,7 @@
 
 ## **Example Content:**
 
-# 🏗️ Project Architecture
+#   Project Architecture
 
 ## 🔹 System Overview
 The AI Chatbot follows a modular architecture:
