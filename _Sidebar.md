@@ -9,4 +9,4 @@
 * [Project Architecture](https://github.com/DrAlzahraniProjects/csusb_spring2025_cse6550_team3/wiki/Project-Architecture)
 
 * [Software Requirement Specification](https://github.com/DrAlzahraniProjects/csusb_spring2025_cse6550_team3/wiki/SRS-Documentation)
-  1.[Introduction](https://github.com/DrAlzahraniProjects/csusb_spring2025_cse6550_team3/wiki/SRS-Documentation#1-introduction)
+ >  1.[Introduction](https://github.com/DrAlzahraniProjects/csusb_spring2025_cse6550_team3/wiki/SRS-Documentation#1-introduction)
