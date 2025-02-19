@@ -21,11 +21,4 @@ This project aims to develop an AI chatbot with Retrieval-Augmented Generation (
 ---
 
 
-| 5 answerable questions by chatbot | 5 unanswerable questions by chatbot | 
-|----------|----------|
-| 1. | 1. | 
-| 2. | 2. | 
-| 3. | 3. | 
-| 4. | 4. | 
-| 5. | 5. | 
 
