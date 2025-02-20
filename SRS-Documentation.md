@@ -103,10 +103,118 @@ IEEE Formatting Standards are followed to maintain clarity and consistency.
 
 ---
 
+## 2. Overall Description
 
+### 2.1 Product Overview
+The AI Research Helper is a Dockerized Python web application utilizing advanced Retrieval-Augmented Generation (RAG) and LLM-based AI models to assist researchers. It will be deployed on CSUSB’s web server and integrated into multiple research-related use cases:
 
+AI Research Assistant: Provides AI research insights by retrieving and summarizing relevant papers.
+CSUSB Academic Guide: Helps students navigate AI-related courses, resources, and faculty research.
+Secure & Efficient Query Handling: Ensures quick response times (<3 seconds) with optimized retrieval methods.
+Scalable and Secure Deployment: Uses Docker, WebSockets, and security tools like Burp Suite and ZAP.
+
+### 2.2 Product Functionality
+The AI Research Helper will:
+
+* Process Research Queries: Understand and retrieve relevant AI research information with proper citations.
+* Intelligent Assistance: Provide tailored responses for AI researchers, students, and faculty members.
+* Real-Time Performance: Ensure responses are generated within 3 seconds using optimized retrieval techniques.
+* Security & Feedback: Implement security measures and allow users to rate response accuracy for continuous improvement.
+
+### 2.3 Design and Implementation Constraints
+- Must be containerized using **Docker**.
+- Developed in **Python** (with frameworks like Streamlit for the web interface).
+- Critical performance requirement: responses must be generated in **under 3 seconds**.
+- Security measures include limiting users to **10 questions per minute** and performing vulnerability scans with tools like Burp Suite, ZAP, and Docker Scout.
+
+### 2.4 Assumptions and Dependencies
+* Assumes stable internet connectivity for accessing research databases and external AI models.
+* Dependent on Llama 3, FAISS, and LangChain for retrieval-augmented generation.
+* Requires active collaboration between developers, researchers, and the documentation team to maintain accuracy and system updates.
+* Assumes the deployment environment follows CSUSB CSE department’s security policies and infrastructure requirements.
 
 ---
+
+## 3. Specific Requirements
+
+### 3.1 External Interface Requirements
+
+#### 3.1.1 User Interfaces
+* Web Interface: A user-friendly chatbot accessible via the CSUSB CSE department web server.
+* Interactive Features: Supports real-time responses and research-based query processing.
+* Mobile Responsiveness: The interface will adapt to different screen sizes for accessibility.
+
+#### 3.1.2 Hardware Interfaces
+The system will run on CSUSB’s web servers, utilizing Docker containers for efficient deployment and management.
+
+#### 3.1.3 Software Interfaces
+
+APIs:
+
+* /chat: Processes user queries using Llama 3 and FAISS.
+* /retrieve: Retrieves AI research documents from external databases.
+* /health-check: Monitors system performance and security status.
+
+
+
+
+
+
+
+
+### 3.2 Functional Requirements
+- F1: The chatbot shall process user queries using Llama 3 and RAG, providing accurate responses with citations.
+- F2: The system shall retrieve AI research materials from external databases using FAISS and Scrapy.
+- F3: The chatbot shall support multiple functionalities, including AI research assistance, study-related inquiries, and campus resource guidance.
+- F4: The system shall enforce a rate limit to ensure fair usage and prevent DoS attacks.
+
+### 3.3 Use Case Model
+Use Case: AI Research Query Processing
+* Actor: AI Researcher / CSUSB Student
+* Precondition: The user accesses the chatbot interface on the CSUSB web server.
+
+#### Basic Flow:
+1. The user enters a research-related query.
+1. The chatbot processes the query using Llama 3 and RAG.
+1. The system retrieves relevant data from AI research repositories using FAISS and Scrapy.
+1. The chatbot generates a response with proper citations.
+1. The response is displayed to the user within 3 seconds.
+
+#### Alternative Flow:
+* If the query cannot be answered due to missing data, the chatbot provides suggestions for refining the query.
+* If the user exceeds the rate limit, an error message is displayed to prevent DoS attacks.
+
+---
+
+## 4. Other Non-functional Requirements
+
+### 4.1 Performance Requirements
+The chatbot must generate responses within 3 seconds for AI research queries.
+The system must support 100+ concurrent users without performance degradation.
+
+### 4.2 Safety and Security Requirements
+#### Security:
+* Implement Denial-of-Service (DoS) protection by limiting the number of queries per user.
+* Regularly conduct security audits using Burp Suite, ZAP, and Docker Scout to identify vulnerabilities.
+* Ensure secure API authentication and enforce access control policies for research data.
+#### Data Safety:
+* All user interactions and query logs must follow CSUSB security guidelines.
+* No sensitive data should be stored permanently to protect user privacy.
+
+### 4.3 Software Quality Attributes
+* Reliability: Ensure 99.9% uptime, minimizing downtime for AI researchers.
+* Maintainability: Use a modular architecture to facilitate easy updates and debugging.
+* Usability: The chatbot interface must be intuitive and user-friendly, supporting researchers with minimal learning curve.
+
+---
+
+## 5. Other Requirements
+* **Documentation**: All project documentation, including this SRS, will be maintained on the GitHub Wiki for accessibility and version control.
+* **Legal and Compliance**: Ensure all components adhere to CSUSB and CSE department policies regarding software deployment and data security.
+* **Internationalization**: Assess the need for multi-language support based on user demographics and research requirements.
+
+---
+
 
 *This SRS document is maintained on the GitHub Wiki and will be updated as the project evolves.*
 
