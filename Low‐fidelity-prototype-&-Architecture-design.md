@@ -1,5 +1,6 @@
 # Low-fidelity prototype 
-![Low fidelity prototype](https://github.com/user-attachments/assets/fbcc54bc-e9ee-4933-a98c-4b509213334a)
+![low fidelity prototype (1)](https://github.com/user-attachments/assets/5e359401-d765-49ce-82d9-998187696caa)
+
 
 
 # Architecture design
