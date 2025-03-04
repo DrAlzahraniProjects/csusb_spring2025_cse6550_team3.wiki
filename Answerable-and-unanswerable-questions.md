@@ -15,15 +15,15 @@
 
 # 5 answerable questions 
 
-1.What is the main advantage of using Curvature-based Feature Selection (CFS) over PCA for dimensionality reduction?
+1. What is the main advantage of using Curvature-based Feature Selection (CFS) over PCA for dimensionality reduction?
 
-2.How does the Inception-ResNet-v2 model contribute to feature extraction in breast tumor classification?
+2. How does the Inception-ResNet-v2 model contribute to feature extraction in breast tumor classification?
 
-3.What are the key classifiers used in the ensemble method for breast tumor classification, and why were they chosen?
+3. What are the key classifiers used in the ensemble method for breast tumor classification, and why were they chosen?
 
-4.How does Menger Curvature help in ranking features in Electronic Health Records (EHR) data classification?
+4. How does Menger Curvature help in ranking features in Electronic Health Records (EHR) data classification?
 
-5.What are the main challenges in handling missing data in medical datasets, and how does the first paper address this issue?
+5. What are the main challenges in handling missing data in medical datasets, and how does the first paper address this issue?
 
 
 
