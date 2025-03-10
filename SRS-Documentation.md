@@ -27,11 +27,21 @@ Course: CSE 6550: Software Engineer Concepts Spring 2025
 ## 1. Introduction
 
 ### 1.1 Document Purpose
-This SRS document outlines the requirements for the **CSUSB AI Chatbot** project. It details the functional and non-functional requirements, system interfaces, constraints, and design goals. This document serves as a reference for the development team, stakeholders, and future maintainers.
+This Software Requirements Specification (SRS) describes the functional and non-functional requirements for the AI Chatbot project. The system consists of two AI agents, Alpha and Beta, engaging in an automated text-based dialogue where Alpha asks questions, and Beta responds using an AI-enhanced knowledge corpus. The chatbot will handle both answerable and unanswerable queries, improving response accuracy and relevance.
 
 ### 1.2 Product Scope
 
-The project aims to develop a Retrieval-Augmented Generation (RAG) AI Chatbot to assist AI researchers at CSUSB. The chatbot will be deployed on the CSUSB CSE department web server and will provide intelligent, fast, and secure responses to research-related queries.
+The AI Chatbot project is a Python Dockerized WebApp designed for AI-driven conversational assistance. It aims to:
+
+* Simulate a natural Q&A exchange between AI agents.
+
+* Process 10 automated interactions per session (5 answerable, 5 unanswerable).
+
+* Utilize Grok, DeepSeek, and ChatGPT to enhance dialogue generation.
+
+* Integrate with Google Colab to align with the project requirements.
+
+* Provide a scalable framework for future research and improvements
 
 Key Features:
 * AI-Powered Query Processing: Uses Natural Language Processing (NLP) to understand and respond to user questions accurately.
@@ -45,21 +55,18 @@ This chatbot will serve as an AI-powered research assistant, helping students an
 
 **Intended Audience:**
 
-This document is intended for the following stakeholders:
+This document is intended for:
 
-* Development Team (Team 3): Responsible for designing, implementing, and maintaining the AI chatbot.
-* CSUSB CSE Faculty & Students: End users who will interact with the chatbot for AI research assistance.
-* Project Managers & Stakeholders: Overseeing the progress, requirements, and deployment of the system.
-* System Administrators & Security Teams: Ensuring secure deployment, compliance, and maintenance on the CSUSB CSE department web server.
+* Developers – Implementing and maintaining the chatbot.
+
+* Project Managers – Overseeing progress and ensuring project goals.
+
+* Professors and Evaluators – Assessing the project based on specifications.
+
+* End Users – Interacting with the chatbot for research purposes.
 
 This document outlines the software requirements for the AI Research Helper, providing a structured overview of its functional and non-functional requirements, system constraints, and technical specifications to guide the development process.
 
-**Document Overview:**
-- **Section 1:** Introduction and scope.
-- **Section 2:** Overall description of the system.
-- **Section 3:** Specific requirements including external interfaces, functional requirements, and use case models.
-- **Section 4:** Non-functional requirements, such as performance and security.
-- **Section 5:** Other requirements and appendices.
 
 ### 1.4 Definitions, Acronyms, and Abbreviations
 
@@ -79,12 +86,8 @@ This document outlines the software requirements for the AI Research Helper, pro
   > A lightweight, powerful code editor with debugging and extensions.
 * Docker
   > A platform for building, shipping, and running containerized applications.
-* WebSockets
-  > A protocol enabling real-time, two-way communication between clients and servers.
-* Burp Suite
-  > A cybersecurity tool for identifying web application vulnerabilities.
-* ZAP (Zed Attack Proxy)
-  > An open-source security scanner detecting web application security flaws.
+* Colab 
+  > Google Colaboratory for cloud-based execution
 
 
 ### 1.5 Document Conventions
@@ -99,39 +102,37 @@ IEEE Formatting Standards are followed to maintain clarity and consistency.
 ### 1.6 References and Acknowledgments
 - [IEEE SRS Template](https://www.ieee.org)
 - Project guidelines and GitHub repository: [CSUSB AI Chatbot Repository](https://github.com/DrAlzahraniProjects/csusb_spring2025_cse6550_team3.git)
-- Contributions by all team members and advisor inputs.
+- Sample GitHub repositories and documentation guidelines
 
 ---
 
 ## 2. Overall Description
 
 ### 2.1 Product Overview
-The AI Research Helper is a Dockerized Python web application utilizing advanced Retrieval-Augmented Generation (RAG) and LLM-based AI models to assist researchers. It will be deployed on CSUSB’s web server and integrated into multiple research-related use cases:
 
-AI Research Assistant: Provides AI research insights by retrieving and summarizing relevant papers.
-CSUSB Academic Guide: Helps students navigate AI-related courses, resources, and faculty research.
-Secure & Efficient Query Handling: Ensures quick response times (<3 seconds) with optimized retrieval methods.
-Scalable and Secure Deployment: Uses Docker, WebSockets, and security tools like Burp Suite and ZAP.
+The AI Chatbot system will simulate a podcast-style conversation between two AI agents. The chatbot is designed for AI-driven research assistance and will be deployed as a Dockerized WebApp. It integrates with FAISS for vector search, LangChain for contextual processing, and StreamLit for UI rendering.
 
 ### 2.2 Product Functionality
-The AI Research Helper will:
 
-* Process Research Queries: Understand and retrieve relevant AI research information with proper citations.
-* Intelligent Assistance: Provide tailored responses for AI researchers, students, and faculty members.
-* Real-Time Performance: Ensure responses are generated within 3 seconds using optimized retrieval techniques.
-* Security & Feedback: Implement security measures and allow users to rate response accuracy for continuous improvement.
+* AI-Agent Conversations: Alpha asks questions, Beta responds.
+* Automated 10-Question Dialogue: 5 answerable, 5 unanswerable.
+* AI Tool Integration: Uses Grok, DeepSeek, ChatGPT.
+* Google Colab Formatting Compliance: Ensures consistency.
+* Scalability & Security: Supports multi-agent integration and secure API usage.
 
 ### 2.3 Design and Implementation Constraints
-- Must be containerized using **Docker**.
+
 - Developed in **Python** (with frameworks like Streamlit for the web interface).
-- Critical performance requirement: responses must be generated in **under 3 seconds**.
-- Security measures include limiting users to **10 questions per minute** and performing vulnerability scans with tools like Burp Suite, ZAP, and Docker Scout.
+- Must be implemented using Python (Dockerized WebApp).
+- Requires LLM-based AI processing.
+- Follows the IEEE SRS documentation format.
+- Requires deployment via GitHub and Google Colab.
 
 ### 2.4 Assumptions and Dependencies
-* Assumes stable internet connectivity for accessing research databases and external AI models.
-* Dependent on Llama 3, FAISS, and LangChain for retrieval-augmented generation.
-* Requires active collaboration between developers, researchers, and the documentation team to maintain accuracy and system updates.
-* Assumes the deployment environment follows CSUSB CSE department’s security policies and infrastructure requirements.
+
+* Assumes availability of Grok, DeepSeek, ChatGPT APIs.
+* Requires access to Google Colab for execution.
+* Dependent on FAISS for vector search and LangChain for dialogue processing.
 
 ---
 
@@ -156,33 +157,37 @@ APIs:
 * /health-check: Monitors system performance and security status.
 
 
-
-
-
-
-
-
 ### 3.2 Functional Requirements
-- F1: The chatbot shall process user queries using Llama 3 and RAG, providing accurate responses with citations.
-- F2: The system shall retrieve AI research materials from external databases using FAISS and Scrapy.
-- F3: The chatbot shall support multiple functionalities, including AI research assistance, study-related inquiries, and campus resource guidance.
-- F4: The system shall enforce a rate limit to ensure fair usage and prevent DoS attacks.
+- F1: AI-Agent Conversation
+> The system shall facilitate a text-based dialogue between two AI agents.
+> Alpha shall generate questions, and Beta shall provide AI-enhanced responses.
+
+- F2: Automated Dialogue Session
+> The conversation shall run automatically for 10 questions (5 answerable, 5 unanswerable) before stopping.
+
+- F3: AI Tool Utilization
+> The chatbot shall integrate Grok, DeepSeek, and ChatGPT for generating responses.
+
+- F4: Google Colab Formatting Compliance
+> The project notebook shall be formatted to match the provided sample structure.
 
 ### 3.3 Use Case Model
-Use Case: AI Research Query Processing
-* Actor: AI Researcher / CSUSB Student
-* Precondition: The user accesses the chatbot interface on the CSUSB web server.
 
-#### Basic Flow:
-1. The user enters a research-related query.
-1. The chatbot processes the query using Llama 3 and RAG.
-1. The system retrieves relevant data from AI research repositories using FAISS and Scrapy.
-1. The chatbot generates a response with proper citations.
-1. The response is displayed to the user within 3 seconds.
+Use Case: AI Chatbot Q&A Session
 
-#### Alternative Flow:
-* If the query cannot be answered due to missing data, the chatbot provides suggestions for refining the query.
-* If the user exceeds the rate limit, an error message is displayed to prevent DoS attacks.
+* Actors: AI Agent Alpha, AI Agent Beta
+
+* Preconditions: AI models initialized and connected to knowledge corpus.
+
+* Flow of Events:
+
+>   1. Alpha generates a question.
+
+>   2. Beta processes and provides an answer.
+
+>   3. Loop continues for 10 interactions.
+
+>   4. Session ends.
 
 ---
 
@@ -190,30 +195,37 @@ Use Case: AI Research Query Processing
 
 ### 4.1 Performance Requirements
 The chatbot must generate responses within 3 seconds for AI research queries.
-The system must support 100+ concurrent users without performance degradation.
 
 ### 4.2 Safety and Security Requirements
-#### Security:
-* Implement Denial-of-Service (DoS) protection by limiting the number of queries per user.
-* Regularly conduct security audits using Burp Suite, ZAP, and Docker Scout to identify vulnerabilities.
-* Ensure secure API authentication and enforce access control policies for research data.
-#### Data Safety:
-* All user interactions and query logs must follow CSUSB security guidelines.
-* No sensitive data should be stored permanently to protect user privacy.
+
+* The system shall ensure data privacy in AI model interactions.
+
+* API access shall require authentication tokens.
 
 ### 4.3 Software Quality Attributes
-* Reliability: Ensure 99.9% uptime, minimizing downtime for AI researchers.
-* Maintainability: Use a modular architecture to facilitate easy updates and debugging.
-* Usability: The chatbot interface must be intuitive and user-friendly, supporting researchers with minimal learning curve.
+* Scalability: Supports multi-agent extension.
+
+* Reliability: Ensures high availability with error-handling mechanisms.
+
+* Usability: Designed for research purposes with minimal user intervention.
 
 ---
 
 ## 5. Other Requirements
-* **Documentation**: All project documentation, including this SRS, will be maintained on the GitHub Wiki for accessibility and version control.
-* **Legal and Compliance**: Ensure all components adhere to CSUSB and CSE department policies regarding software deployment and data security.
-* **Internationalization**: Assess the need for multi-language support based on user demographics and research requirements.
+* Database Requirements: FAISS-based vector storage for query handling.
+
+* Legal Compliance: Ensures AI-generated content follows ethical guidelines.
 
 ---
+## Appendix A – Data Dictionary
+
+| Term            | Description                            |
+|----------------|----------------------------------------|
+| AI Agent Alpha | Question-asking AI agent             |
+| AI Agent Beta  | Response-generating AI agent         |
+| FAISS          | Vector search library                |
+| LangChain      | AI framework for managing conversations |
+
 
 
 *This SRS document is maintained on the GitHub Wiki and will be updated as the project evolves.*
