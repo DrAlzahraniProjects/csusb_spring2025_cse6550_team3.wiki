@@ -4,4 +4,4 @@
 
 
 # Architecture design
-<img width="718" alt="Screenshot 2025-02-19 at 11 36 16 PM" src="https://github.com/user-attachments/assets/4c19aef1-cb49-4b40-9aa3-49ae841d2e78" />
+<img width="1214" alt="Screenshot 2025-03-13 at 2 15 20 PM" src="https://github.com/user-attachments/assets/961104a0-21e4-446a-9a02-35f66f9629b1" />
