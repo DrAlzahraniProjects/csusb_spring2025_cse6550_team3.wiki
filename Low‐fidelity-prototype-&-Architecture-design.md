@@ -4,5 +4,6 @@
 
 
 # Architecture design
-![Architecture Diagram](https://github.com/user-attachments/assets/82880497-d334-4e9a-a1f2-b5e6f286e2a1)
+![Architecture Diagram](https://github.com/user-attachments/assets/144d647e-6aa3-4aec-a102-8b7e10faf00d)
+
 
