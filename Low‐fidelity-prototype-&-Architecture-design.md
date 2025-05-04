@@ -1,5 +1,5 @@
 # Low-fidelity prototype 
-![low fidelity prototype (1)](https://github.com/user-attachments/assets/5e359401-d765-49ce-82d9-998187696caa)
+![low fidelity prototype (1)](https://github.com/user-attachments/assets/fe54494c-026b-41f7-b186-59551cd002a1)
 
 
 
